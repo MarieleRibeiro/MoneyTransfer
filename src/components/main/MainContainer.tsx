@@ -145,10 +145,17 @@ export const MainContainer = () => {
             "https://cdn.jsdelivr.net/npm/world-countries@5.1.0/countries.json"
           ).then((r) => r.json()),
         ]);
+        const preferred = ["BR", "US", "DE", "GB", "JP", "CH", "CA", "AU", "NZ", "CN", "HK", "SG", "KR", "IN", "MX", "ZA", "TR", "PL", "SE", "NO", "DK", "CZ", "HU", "RO", "BG", "HR", "IS", "IL", "ID", "MY", "PH", "TH"];
+        const seen = new Set<string>();
         const items: Array<SelectItem> = countries
+          .sort(
+            (a: any, b: any) =>
+              preferred.indexOf(b.cca2) - preferred.indexOf(a.cca2)
+          )
           .flatMap((country: any) => {
             const code = Object.keys(country.currencies || {})[0];
-            if (!code || !(code in supported)) return [];
+            if (!code || !(code in supported) || seen.has(code)) return [];
+            seen.add(code);
             return [
               {
                 id: country.cca2,
