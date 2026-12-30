@@ -27,7 +27,6 @@ import {
 import 'antd/dist/reset.css';
 import dayjs from "dayjs";
 
-import api from "../../services/api";
 import create from "zustand";
 
 const { Option } = Select;
@@ -134,9 +133,47 @@ export const MainContainer = () => {
   };
 
   useEffect(() => {
-    api.get("db.json").then((response) => {
-      setCurrencies(response.data.currencies);
-    });
+    // Países e bandeiras: Country API (gratuita, sem chave).
+    // Só entram países cuja moeda a Frankfurter cota.
+    const loadCurrencies = async () => {
+      try {
+        const [supported, ...regions] = await Promise.all([
+          fetch("https://api.frankfurter.dev/v1/currencies").then((r) =>
+            r.json()
+          ),
+          ...["americas", "europe", "asia", "africa", "oceania"].map(
+            (region) =>
+              fetch(`https://countries.nexperts.nl/region/${region}/`).then(
+                (r) => r.json()
+              )
+          ),
+        ]);
+        const items: Array<SelectItem> = regions
+          .flat()
+          .flatMap((country: any) => {
+            const code = Object.keys(country.currencies || {})[0];
+            if (!code || !(code in supported)) return [];
+            return [
+              {
+                id: country.cca2,
+                value: code,
+                label:
+                  country.translations?.por?.common ||
+                  country.name?.common ||
+                  code,
+                flag: country.flags?.png || "",
+              },
+            ];
+          })
+          .sort((a: SelectItem, b: SelectItem) =>
+            a.label.localeCompare(b.label, "pt-BR")
+          );
+        setCurrencies(items);
+      } catch (error) {
+        console.log("Error loading countries:", error);
+      }
+    };
+    loadCurrencies();
   }, []);
 
   useEffect(() => {
