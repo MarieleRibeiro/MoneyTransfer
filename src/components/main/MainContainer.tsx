@@ -133,23 +133,19 @@ export const MainContainer = () => {
   };
 
   useEffect(() => {
-    // Países e bandeiras: Country API (gratuita, sem chave).
-    // Só entram países cuja moeda a Frankfurter cota.
+    // Países: dataset world-countries via CDN (com CORS).
+    // Bandeiras: flagcdn. Só entram países cuja moeda a Frankfurter cota.
     const loadCurrencies = async () => {
       try {
-        const [supported, ...regions] = await Promise.all([
+        const [supported, countries] = await Promise.all([
           fetch("https://api.frankfurter.dev/v1/currencies").then((r) =>
             r.json()
           ),
-          ...["americas", "europe", "asia", "africa", "oceania"].map(
-            (region) =>
-              fetch(`https://countries.nexperts.nl/region/${region}/`).then(
-                (r) => r.json()
-              )
-          ),
+          fetch(
+            "https://cdn.jsdelivr.net/npm/world-countries@5.1.0/countries.json"
+          ).then((r) => r.json()),
         ]);
-        const items: Array<SelectItem> = regions
-          .flat()
+        const items: Array<SelectItem> = countries
           .flatMap((country: any) => {
             const code = Object.keys(country.currencies || {})[0];
             if (!code || !(code in supported)) return [];
@@ -161,7 +157,7 @@ export const MainContainer = () => {
                   country.translations?.por?.common ||
                   country.name?.common ||
                   code,
-                flag: country.flags?.png || "",
+                flag: `https://flagcdn.com/w80/${country.cca2.toLowerCase()}.png`,
               },
             ];
           })
