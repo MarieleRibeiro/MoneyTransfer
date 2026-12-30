@@ -268,7 +268,22 @@ export const MainContainer = () => {
                 }}
               >
                 {currencies.map((currency) => (
-                  <Option key={currency?.id} value={currency?.value}>
+                  <Option
+                    key={currency?.id}
+                    value={currency?.value}
+                    label={
+                      <span>
+                        <img
+                          src={currency?.flag}
+                          alt="flag"
+                          width={20}
+                          height={14}
+                          style={{ borderRadius: 3, marginRight: 8 }}
+                        />
+                        {currency?.label}
+                      </span>
+                    }
+                  >
                     <img
                       src={currency?.flag}
                       alt="flag"
@@ -329,7 +344,22 @@ export const MainContainer = () => {
                 }}
               >
                 {currencies.map((currency) => (
-                  <Option key={currency?.id} value={currency?.value}>
+                  <Option
+                    key={currency?.id}
+                    value={currency?.value}
+                    label={
+                      <span>
+                        <img
+                          src={currency?.flag}
+                          alt="flag"
+                          width={20}
+                          height={14}
+                          style={{ borderRadius: 3, marginRight: 8 }}
+                        />
+                        {currency?.label}
+                      </span>
+                    }
+                  >
                     <img
                       src={currency?.flag}
                       alt="flag"
