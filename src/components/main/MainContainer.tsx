@@ -134,8 +134,8 @@ export const MainContainer = () => {
   };
 
   useEffect(() => {
-    api.get("currencies").then((response) => {
-      setCurrencies(response.data);
+    api.get("db.json").then((response) => {
+      setCurrencies(response.data.currencies);
     });
   }, []);
 
