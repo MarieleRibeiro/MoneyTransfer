@@ -288,6 +288,20 @@ export const MainContainer = () => {
                 variant="borderless"
                 onChange={onChangeCurrenciesInput}
                 step="0.01"
+                precision={2}
+                decimalSeparator=","
+                formatter={(value) =>
+                  value === undefined || value === null
+                    ? ""
+                    : Number(value).toLocaleString("pt-BR", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2,
+                      })
+                }
+                parser={(value) => {
+                  const digits = (value || "").replace(/\D/g, "");
+                  return digits ? Number(digits) / 100 : 0;
+                }}
                 value={payment}
                 placeholder="0.00"
               />
