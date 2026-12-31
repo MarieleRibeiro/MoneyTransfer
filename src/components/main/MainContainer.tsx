@@ -258,6 +258,9 @@ export const MainContainer = () => {
             <form>
               <label style={{ display: "none" }}>From</label>
               <Select
+                key={from}
+                className="notranslate"
+                translate="no"
                 style={{ width: "100%" }}
                 placeholder="Select currency"
                 onSearch={onSearch}
@@ -335,6 +338,9 @@ export const MainContainer = () => {
             <form>
               <label style={{ display: "none" }}>To</label>
               <Select
+                key={to}
+                className="notranslate"
+                translate="no"
                 style={{ width: "100%" }}
                 value={to}
                 onSearch={onSearch}
