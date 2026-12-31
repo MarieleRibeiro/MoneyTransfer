@@ -260,7 +260,6 @@ export const MainContainer = () => {
               <Select
                 key={from}
                 className="notranslate"
-                translate="no"
                 style={{ width: "100%" }}
                 placeholder="Select currency"
                 onSearch={onSearch}
@@ -340,7 +339,6 @@ export const MainContainer = () => {
               <Select
                 key={to}
                 className="notranslate"
-                translate="no"
                 style={{ width: "100%" }}
                 value={to}
                 onSearch={onSearch}
